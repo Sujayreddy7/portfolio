@@ -1,235 +1,199 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Github, ExternalLink, ChevronDown, ChevronUp, Smartphone, Globe, Database, Layers } from 'lucide-react'
+import { Github, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
 
 const projects = [
   {
     id: 1,
     title: 'E-Commerce Application',
-    category: 'Full Stack · Production System',
-    icon: Globe,
+    type: 'Full Stack · Python / Django',
     image: '/assets/projects/ecommerce.png',
-    description:
-      'A production-ready e-commerce platform featuring secure authentication, product and category management, cart operations, and transaction-safe checkout with automatic stock updates.',
-    tech: ['Python', 'Django', 'DRF', 'React', 'MySQL', 'JWT', 'REST API'],
+    description: 'A production-ready e-commerce platform with secure authentication, product management, shopping cart, and transaction-safe checkout with automatic stock updates.',
+    tech: ['Python', 'Django', 'DRF', 'React', 'MySQL', 'JWT'],
     features: [
-      'JWT-based authentication and role management',
-      'Product catalog with category filtering and search',
-      'Shopping cart with real-time stock validation',
-      'Transaction-safe checkout with atomic stock updates',
-      'Admin panel for product and order management',
+      'JWT authentication and session management',
+      'Product catalog with category filters and search',
+      'Cart with real-time stock validation',
+      'Atomic checkout with inventory rollback on failure',
+      'Admin panel for orders and product management',
     ],
-    challenges: 'Implemented optimistic locking on inventory to prevent overselling under concurrent requests, ensuring data consistency without sacrificing performance.',
+    challenges: 'Solved concurrent stock depletion by implementing atomic database transactions with select_for_update locks, preventing overselling without sacrificing response time.',
     github: 'https://github.com/Sujayreddy7/ecommerce',
     live: null,
-    featured: true,
   },
   {
     id: 2,
     title: 'Media Notes Platform',
-    category: 'Full Stack · SaaS Application',
-    icon: Layers,
+    type: 'Full Stack · Python / Django',
     image: '/assets/projects/ims.png',
-    description:
-      'A secure media notes application allowing users to create, manage, and access rich notes containing text, images, and videos. Built with Django REST Framework APIs and JWT authentication.',
+    description: 'A secure notes application where users can create and manage rich notes with text, images, and video. Built with Django REST Framework and a React frontend.',
     tech: ['Python', 'Django', 'DRF', 'React', 'MySQL', 'JWT'],
     features: [
-      'Secure user authentication with JWT tokens',
-      'Rich media support: text, images, and video notes',
-      'RESTful API with proper HTTP semantics',
-      'Responsive React frontend with clean UI',
-      'Role-based access control for note management',
+      'JWT-based user authentication',
+      'Rich media notes: text, images, video uploads',
+      'REST API following HTTP semantics',
+      'Role-based access control',
     ],
-    challenges: 'Designed a flexible media storage architecture that supports multiple file types while keeping the API response structure clean and consistent.',
+    challenges: 'Designed a single unified API response schema that cleanly handles multiple media types without special-casing each type on the frontend.',
     github: 'https://github.com/Sujayreddy7/Media-Notes-Platform',
     live: null,
-    featured: false,
   },
   {
     id: 3,
     title: 'Coffee Ordering App',
-    category: 'Mobile · Flutter Application',
-    icon: Smartphone,
+    type: 'Mobile · Flutter / Dart',
     image: null,
-    description:
-      'A cross-platform mobile coffee ordering application built with Flutter and Dart. Features a clean, intuitive UI for browsing the menu, customizing orders, and a seamless checkout experience.',
-    tech: ['Flutter', 'Dart', 'Cross-Platform', 'Mobile UI'],
+    description: 'A cross-platform coffee ordering app built with Flutter. Features a clean menu browsing experience, order customization, and a smooth checkout flow on both Android and iOS.',
+    tech: ['Flutter', 'Dart', 'Cross-Platform'],
     features: [
-      'Cross-platform support for Android and iOS from a single codebase',
-      'Clean and intuitive menu browsing with category filters',
-      'Order customization (size, extras, quantity)',
-      'Smooth navigation and page transitions',
-      'Modern mobile UI with consistent design system',
+      'Single codebase for Android and iOS',
+      'Menu browsing with category filtering',
+      'Order customization: size, extras, quantity',
+      'Smooth page transitions and responsive layout',
     ],
-    challenges: 'Built a highly responsive UI that adapts elegantly across different screen sizes and orientations, demonstrating Flutter\'s cross-platform strengths.',
+    challenges: 'Achieved a consistent UI across different screen densities and OS-level widget behaviours while keeping the state management predictable and easy to follow.',
     github: 'https://github.com/Sujayreddy7/coffee',
     live: null,
-    featured: false,
   },
   {
     id: 4,
     title: 'React UI Dashboard',
-    category: 'Frontend · Component Design',
-    icon: Layers,
+    type: 'Frontend · React',
     image: '/assets/projects/portfolio.png',
-    description:
-      'A frontend-focused React project showcasing reusable components, state management with hooks, responsive layouts, and clean UI patterns following modern React best practices.',
-    tech: ['React', 'JavaScript', 'Hooks', 'CSS', 'Responsive UI'],
+    description: 'A frontend project focused on reusable component design, hooks-based state management, and responsive layouts using modern React patterns.',
+    tech: ['React', 'JavaScript', 'CSS', 'Hooks'],
     features: [
-      'Reusable, composable component architecture',
-      'State management using React Hooks (useState, useEffect, useRef)',
-      'Fully responsive layout for all screen sizes',
-      'Clean component separation with clear prop interfaces',
+      'Composable, reusable component library',
+      'State management with useState, useEffect, useRef',
+      'Responsive grid layouts',
+      'Clean prop interfaces for each component',
     ],
-    challenges: 'Focused on creating a scalable component architecture where each component is fully self-contained, reusable, and independently testable.',
+    challenges: 'Designed every component to be fully self-contained and independently testable, which improved reuse and made iterating on layouts much faster.',
     github: 'https://github.com/Sujayreddy7',
     live: null,
-    featured: false,
   },
 ]
 
 const ProjectCard = ({ project, index }) => {
-  const [expanded, setExpanded] = useState(false)
-  const Icon = project.icon
+  const [open, setOpen] = useState(false)
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.55, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className={`card overflow-hidden ${project.featured ? 'ring-1 ring-indigo-500/20' : ''}`}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.45, delay: index * 0.08 }}
       aria-label={`Project: ${project.title}`}
+      style={{
+        border: '1px solid #1f1f1f',
+        borderRadius: 10,
+        overflow: 'hidden',
+        background: '#141414',
+        transition: 'border-color 0.2s',
+      }}
+      whileHover={{ borderColor: '#2f2f2f' }}
     >
-      {/* Project image */}
-      <div className="relative h-48 bg-[#131d35] overflow-hidden">
-        {project.image ? (
+      {/* Image */}
+      {project.image ? (
+        <div style={{ height: 180, overflow: 'hidden', background: '#0d0d0d' }}>
           <img
             src={project.image}
             alt={`${project.title} screenshot`}
-            className="w-full h-full object-cover opacity-70 hover:opacity-90 transition-opacity duration-300"
             loading="lazy"
+            style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.75 }}
           />
-        ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-3">
-            <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center">
-              <Icon className="w-8 h-8 text-indigo-400" aria-hidden="true" />
-            </div>
-            <span className="text-xs text-slate-600 font-mono">Flutter Mobile App</span>
-          </div>
-        )}
-
-        {/* Category badge */}
-        <div className="absolute top-3 left-3">
-          <span className="tag text-xs">
-            {project.category.split('·')[0].trim()}
+        </div>
+      ) : (
+        <div style={{ height: 180, background: '#111', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={{ fontSize: '0.78rem', color: '#3a3a3a', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            Flutter · Mobile
           </span>
         </div>
+      )}
 
-        {project.featured && (
-          <div className="absolute top-3 right-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-300 bg-indigo-500/20 border border-indigo-500/30 px-2.5 py-1 rounded-full">
-              Featured
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Card content */}
-      <div className="p-6">
-        {/* Sub-category */}
-        <p className="text-xs text-slate-500 font-semibold uppercase tracking-widest mb-2">
-          {project.category}
+      {/* Body */}
+      <div style={{ padding: '1.25rem 1.5rem' }}>
+        <p style={{ fontSize: '0.72rem', color: '#4a4a4a', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>
+          {project.type}
+        </p>
+        <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#f5f5f5', margin: '0 0 0.65rem', letterSpacing: '-0.02em' }}>
+          {project.title}
+        </h3>
+        <p style={{ fontSize: '0.875rem', color: '#6b6b6b', lineHeight: 1.65, margin: '0 0 1rem' }}>
+          {project.description}
         </p>
 
-        {/* Title */}
-        <h3 className="text-xl font-bold text-white mb-3 tracking-tight">{project.title}</h3>
-
-        {/* Description */}
-        <p className="text-slate-400 text-sm leading-relaxed mb-4">{project.description}</p>
-
-        {/* Tech stack */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {project.tech.map((t) => (
+        {/* Tech tags */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', marginBottom: '1rem' }}>
+          {project.tech.map(t => (
             <span key={t} className="tag">{t}</span>
           ))}
         </div>
 
-        {/* Expand/collapse */}
+        {/* Toggle details */}
         <button
-          onClick={() => setExpanded(!expanded)}
-          className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-indigo-400 transition-colors mb-4"
-          aria-expanded={expanded}
+          onClick={() => setOpen(!open)}
+          aria-expanded={open}
+          style={{
+            display: 'inline-flex', alignItems: 'center', gap: '0.3rem',
+            fontSize: '0.78rem', fontWeight: 500, color: '#4a4a4a',
+            background: 'none', border: 'none', cursor: 'pointer', padding: 0,
+            marginBottom: '0.75rem', transition: 'color 0.15s',
+          }}
+          onMouseEnter={e => e.currentTarget.style.color = '#8a8a8a'}
+          onMouseLeave={e => e.currentTarget.style.color = '#4a4a4a'}
         >
-          {expanded ? (
-            <>
-              <ChevronUp className="w-3.5 h-3.5" /> Hide Details
-            </>
-          ) : (
-            <>
-              <ChevronDown className="w-3.5 h-3.5" /> View Details
-            </>
-          )}
+          {open ? <><ChevronUp size={13} /> Less</> : <><ChevronDown size={13} /> Details</>}
         </button>
 
         <AnimatePresence>
-          {expanded && (
+          {open && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25 }}
-              className="overflow-hidden"
+              transition={{ duration: 0.22 }}
+              style={{ overflow: 'hidden', marginBottom: '0.75rem' }}
             >
-              {/* Key features */}
-              <div className="mb-4">
-                <h4 className="text-xs font-bold uppercase tracking-widest text-slate-500 mb-2">
-                  Key Features
-                </h4>
-                <ul className="flex flex-col gap-1.5">
-                  {project.features.map((f, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-slate-400">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-500/60 flex-shrink-0" aria-hidden="true" />
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Challenge solved */}
-              <div className="mb-4 p-4 bg-indigo-500/5 border border-indigo-500/10 rounded-lg">
-                <h4 className="text-xs font-bold uppercase tracking-widest text-indigo-400 mb-1.5">
-                  Challenge Solved
-                </h4>
-                <p className="text-sm text-slate-400 leading-relaxed">{project.challenges}</p>
-              </div>
+              <ul style={{ margin: '0 0 0.85rem', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                {project.features.map((f, i) => (
+                  <li key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.55rem', fontSize: '0.855rem', color: '#6b6b6b', lineHeight: 1.55 }}>
+                    <span style={{ color: '#6366f1', marginTop: '0.45rem', flexShrink: 0, fontSize: '0.5rem' }}>●</span>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <p style={{ fontSize: '0.835rem', color: '#4a4a4a', lineHeight: 1.6, margin: 0, borderLeft: '2px solid #1f1f1f', paddingLeft: '0.75rem' }}>
+                <strong style={{ color: '#6b6b6b', display: 'block', marginBottom: '0.2rem', fontSize: '0.72rem', letterSpacing: '0.06em', textTransform: 'uppercase' }}>Challenge</strong>
+                {project.challenges}
+              </p>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Actions */}
-        <div className="flex items-center gap-3 pt-2 border-t border-slate-800">
+        {/* Links */}
+        <div style={{ display: 'flex', gap: '1.25rem', borderTop: '1px solid #1a1a1a', paddingTop: '0.85rem' }}>
           <a
             href={project.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`View ${project.title} on GitHub`}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 hover:text-white transition-colors"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.82rem', fontWeight: 500, color: '#4a4a4a', transition: 'color 0.15s' }}
+            onMouseEnter={e => e.currentTarget.style.color = '#d4d4d4'}
+            onMouseLeave={e => e.currentTarget.style.color = '#4a4a4a'}
           >
-            <Github className="w-4 h-4" />
-            GitHub
+            <Github size={14} /> GitHub
           </a>
-
           {project.live && (
             <a
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`View ${project.title} live demo`}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.82rem', fontWeight: 500, color: '#6366f1', transition: 'opacity 0.15s' }}
+              onMouseEnter={e => e.currentTarget.style.opacity = '0.7'}
+              onMouseLeave={e => e.currentTarget.style.opacity = '1'}
             >
-              <ExternalLink className="w-4 h-4" />
-              Live Demo
+              <ExternalLink size={14} /> Live Demo
             </a>
           )}
         </div>
@@ -238,36 +202,26 @@ const ProjectCard = ({ project, index }) => {
   )
 }
 
-const Projects = () => {
-  return (
-    <section id="projects" className="section-padding px-6" aria-label="Projects section">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6 }}
-          className="mb-12"
-        >
-          <p className="text-indigo-400 text-sm font-semibold uppercase tracking-widest mb-3">
-            Selected Work
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-            Projects
-          </h2>
-          <p className="text-slate-400 mt-4 max-w-xl">
-            Real-world applications demonstrating full-stack, mobile, and frontend engineering capabilities.
-          </p>
-        </motion.div>
+const Projects = () => (
+  <section id="projects" className="section" aria-label="Projects">
+    <div className="container">
+      <motion.div
+        initial={{ opacity: 0, y: 14 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.5 }}
+      >
+        <span className="section-label">Projects</span>
+        <h2 className="section-heading">Things I've built</h2>
+      </motion.div>
 
-        <div className="grid sm:grid-cols-2 gap-6">
-          {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} index={index} />
-          ))}
-        </div>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))', gap: '1rem' }}>
+        {projects.map((p, i) => (
+          <ProjectCard key={p.id} project={p} index={i} />
+        ))}
       </div>
-    </section>
-  )
-}
+    </div>
+  </section>
+)
 
 export default Projects

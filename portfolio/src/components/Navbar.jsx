@@ -1,112 +1,121 @@
 import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Coding', href: '#leetcode' },
+  { label: 'About',     href: '#about' },
+  { label: 'Skills',    href: '#skills' },
+  { label: 'Projects',  href: '#projects' },
+  { label: 'Coding',    href: '#leetcode' },
   { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact',   href: '#contact' },
 ]
 
 const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false)
-  const [active, setActive] = useState('')
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled]   = useState(false)
+  const [active, setActive]       = useState('')
+  const [menuOpen, setMenuOpen]   = useState(false)
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20)
-
-      const sections = ['about', 'skills', 'projects', 'leetcode', 'education', 'contact']
-      let current = ''
-      for (const id of sections) {
+      setScrolled(window.scrollY > 40)
+      const ids = navLinks.map(l => l.href.slice(1))
+      let cur = ''
+      for (const id of ids) {
         const el = document.getElementById(id)
-        if (el && window.scrollY >= el.offsetTop - 120) {
-          current = id
-        }
+        if (el && window.scrollY >= el.offsetTop - 140) cur = id
       }
-      setActive(current)
+      setActive(cur)
     }
-
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const handleNav = (href) => {
+  const go = (href) => {
     setMenuOpen(false)
-    const id = href.replace('#', '')
-    const el = document.getElementById(id)
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
+    const el = document.getElementById(href.slice(1))
+    if (el) el.scrollIntoView({ behavior: 'smooth' })
+    else window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#0a0f1e]/90 backdrop-blur-md border-b border-indigo-500/10 shadow-lg shadow-black/20'
-          : 'bg-transparent'
-      }`}
+      style={{
+        position: 'fixed',
+        top: 0, left: 0, right: 0,
+        zIndex: 50,
+        transition: 'background 0.25s, border-color 0.25s',
+        background: scrolled ? 'rgba(13,13,13,0.92)' : 'transparent',
+        borderBottom: scrolled ? '1px solid #1a1a1a' : '1px solid transparent',
+        backdropFilter: scrolled ? 'blur(10px)' : 'none',
+      }}
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div style={{ maxWidth: 720, margin: '0 auto', padding: '0 1.5rem', height: 56, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         {/* Logo */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="text-lg font-bold text-white tracking-tight hover:text-indigo-400 transition-colors"
-          aria-label="Scroll to top"
+          aria-label="Back to top"
+          style={{ fontWeight: 700, fontSize: '0.95rem', color: '#f5f5f5', letterSpacing: '-0.02em', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
         >
-          Sujay<span className="text-indigo-400">.</span>
+          Sujay Reddy
         </button>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex items-center gap-8" aria-label="Main navigation">
-          {navLinks.map((link) => {
-            const id = link.href.replace('#', '')
+        {/* Desktop links */}
+        <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
+          {navLinks.map(link => {
+            const id = link.href.slice(1)
             const isActive = active === id
             return (
               <button
-                key={link.label}
-                onClick={() => handleNav(link.href)}
-                className={`relative text-sm font-medium transition-colors duration-200 ${
-                  isActive ? 'text-indigo-400' : 'text-slate-400 hover:text-white'
-                }`}
+                key={id}
+                onClick={() => go(link.href)}
+                style={{
+                  fontSize: '0.82rem',
+                  fontWeight: 500,
+                  color: isActive ? '#f5f5f5' : '#6b6b6b',
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  padding: 0,
+                  transition: 'color 0.15s',
+                }}
+                onMouseEnter={e => { if (!isActive) e.currentTarget.style.color = '#c4c4c4' }}
+                onMouseLeave={e => { if (!isActive) e.currentTarget.style.color = '#6b6b6b' }}
               >
                 {link.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="nav-indicator"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-indigo-400 rounded-full"
-                  />
-                )}
               </button>
             )
           })}
         </nav>
 
-        {/* Resume button */}
+        {/* Resume */}
         <a
           href="/resume.pdf"
           download
-          className="hidden md:inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-lg border border-indigo-500/40 text-indigo-400 hover:bg-indigo-500/10 transition-all duration-200"
-          aria-label="Download Resume"
+          className="hidden md:inline-flex"
+          style={{
+            fontSize: '0.8rem',
+            fontWeight: 600,
+            color: '#6366f1',
+            border: '1px solid #6366f1',
+            borderRadius: 6,
+            padding: '0.35rem 0.9rem',
+            transition: 'background 0.15s',
+          }}
+          onMouseEnter={e => e.currentTarget.style.background = 'rgba(99,102,241,0.08)'}
+          onMouseLeave={e => e.currentTarget.style.background = 'transparent'}
         >
           Resume
         </a>
 
-        {/* Mobile menu button */}
+        {/* Mobile toggle */}
         <button
-          className="md:hidden p-2 text-slate-400 hover:text-white transition-colors"
+          className="md:hidden"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-expanded={menuOpen}
           aria-label="Toggle menu"
+          style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#8a8a8a', padding: 4 }}
         >
-          {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
@@ -114,18 +123,18 @@ const Navbar = () => {
       <AnimatePresence>
         {menuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden overflow-hidden bg-[#0a0f1e]/95 backdrop-blur-md border-b border-indigo-500/10"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.18 }}
+            style={{ background: '#0d0d0d', borderBottom: '1px solid #1a1a1a' }}
           >
-            <nav className="flex flex-col px-6 py-4 gap-4" aria-label="Mobile navigation">
-              {navLinks.map((link) => (
+            <nav style={{ maxWidth: 720, margin: '0 auto', padding: '1rem 1.5rem', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+              {navLinks.map(link => (
                 <button
-                  key={link.label}
-                  onClick={() => handleNav(link.href)}
-                  className="text-left text-base font-medium text-slate-300 hover:text-indigo-400 transition-colors py-1"
+                  key={link.href}
+                  onClick={() => go(link.href)}
+                  style={{ textAlign: 'left', fontSize: '0.9rem', fontWeight: 500, color: '#c4c4c4', background: 'none', border: 'none', cursor: 'pointer', padding: '0.5rem 0' }}
                 >
                   {link.label}
                 </button>
@@ -133,9 +142,9 @@ const Navbar = () => {
               <a
                 href="/resume.pdf"
                 download
-                className="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500 transition-colors mt-2 w-fit"
+                style={{ marginTop: '0.5rem', fontSize: '0.85rem', fontWeight: 600, color: '#6366f1' }}
               >
-                Download Resume
+                Download Resume →
               </a>
             </nav>
           </motion.div>
