@@ -1,21 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..900;1,14..32,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Base ─────────────────────────────────────────────────────── */
 @layer base {
   html {
     scroll-behavior: smooth;
+    font-size: 16px;
   }
 
   body {
     margin: 0;
     padding: 0;
     background-color: #0d0d0d;
-    color: #d4d4d4;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 16px;
+    color: #c4c4c4;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -27,96 +28,108 @@
   }
 
   h1, h2, h3, h4 {
+    color: #f0f0f0;
     line-height: 1.15;
     letter-spacing: -0.025em;
-    color: #f5f5f5;
+    margin: 0;
   }
+
+  p { margin: 0; }
 
   a {
     color: inherit;
     text-decoration: none;
   }
-}
 
-@layer utilities {
-  /* Scrollbar */
-  ::-webkit-scrollbar { width: 5px; }
-  ::-webkit-scrollbar-track { background: #0d0d0d; }
-  ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 10px; }
-  ::-webkit-scrollbar-thumb:hover { background: #3a3a3a; }
-
-  /* Layout */
-  .section {
-    padding-top: 5rem;
-    padding-bottom: 5rem;
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+  img {
+    display: block;
+    max-width: 100%;
   }
 
+  button {
+    font-family: inherit;
+  }
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0d0d0d; }
+::-webkit-scrollbar-thumb { background: #252525; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #333; }
+
+/* ─── Layout utilities ──────────────────────────────────────────── */
+@layer utilities {
+  /* Section wrapper */
+  .section {
+    padding: 4.5rem 1.5rem;
+  }
+
+  /* Centered narrow container */
   .container {
-    max-width: 720px;
+    max-width: 680px;
     margin-left: auto;
     margin-right: auto;
     width: 100%;
   }
 
-  /* Section label */
+  /* Section overline label */
   .section-label {
-    font-size: 0.7rem;
+    display: block;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #6b6b6b;
-    margin-bottom: 0.5rem;
-    display: block;
+    color: #555;
+    margin-bottom: 0.4rem;
   }
 
   /* Section heading */
   .section-heading {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
     font-weight: 700;
-    color: #f5f5f5;
-    margin-bottom: 2rem;
+    color: #f0f0f0;
+    margin-bottom: 1.75rem;
+    letter-spacing: -0.02em;
   }
 
   /* Card */
   .card {
-    background: #141414;
-    border: 1px solid #1f1f1f;
-    border-radius: 10px;
-    padding: 1.5rem;
+    background: #121212;
+    border: 1px solid #1e1e1e;
+    border-radius: 8px;
+    padding: 1.25rem;
     transition: border-color 0.2s ease;
   }
 
   .card:hover {
-    border-color: #2f2f2f;
+    border-color: #2a2a2a;
   }
 
-  /* Tag pill */
+  /* Skill / tech tag */
   .tag {
     display: inline-block;
     font-size: 0.72rem;
     font-weight: 500;
-    color: #8a8a8a;
-    background: #1a1a1a;
-    border: 1px solid #252525;
+    color: #777;
+    background: #181818;
+    border: 1px solid #232323;
     border-radius: 4px;
-    padding: 0.2rem 0.6rem;
-    letter-spacing: 0.02em;
+    padding: 0.18rem 0.55rem;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
   }
 
-  /* Accent */
+  /* Accent color */
   .text-accent { color: #6366f1; }
-  .border-accent { border-color: #6366f1; }
-  .bg-accent { background-color: #6366f1; }
-  .bg-accent-hover:hover { background-color: #5254cc; }
+}
 
-  /* Divider */
-  .divider {
-    width: 100%;
-    height: 1px;
-    background: #1a1a1a;
-    margin: 0;
-    border: none;
+/* ─── Responsive helpers ────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .section {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .section-heading {
+    font-size: 1.25rem;
   }
 }
