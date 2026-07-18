@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Github, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react'
+import { Github, ExternalLink, ChevronDown, ChevronUp, Download } from 'lucide-react'
 
 const projects = [
   {
@@ -54,6 +54,7 @@ const projects = [
     challenges: 'Achieved a consistent UI across different screen densities and OS-level widget behaviours while keeping the state management predictable and easy to follow.',
     github: 'https://github.com/Sujayreddy7/coffee',
     live: null,
+    apk: '/coffee-app.apk',
   },
   {
     id: 4,
@@ -178,6 +179,17 @@ const ProjectCard = ({ project, index }) => {
               onMouseLeave={e => e.currentTarget.style.opacity = '1'}
             >
               <ExternalLink size={14} /> Live Demo
+            </a>
+          )}
+          {project.apk && (
+            <a
+              href={project.apk}
+              download
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.82rem', fontWeight: 500, color: '#6366f1', transition: 'opacity 0.15s' }}
+              onMouseEnter={e => e.currentTarget.style.opacity = '0.7'}
+              onMouseLeave={e => e.currentTarget.style.opacity = '1'}
+            >
+              <Download size={14} /> Download APK
             </a>
           )}
         </div>
