@@ -79,7 +79,7 @@
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #555;
+    color: #6b7280; /* cooler grey */
     margin-bottom: 0.4rem;
   }
 
@@ -87,7 +87,7 @@
   .section-heading {
     font-size: 1.4rem;
     font-weight: 700;
-    color: #f0f0f0;
+    color: #f4f4f5; /* zinc-100 */
     margin-bottom: 1.75rem;
     letter-spacing: -0.02em;
   }
@@ -98,25 +98,34 @@
     border: 1px solid #1e1e1e;
     border-radius: 8px;
     padding: 1.25rem;
-    transition: border-color 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .card:hover {
-    border-color: #2a2a2a;
+    border-color: rgba(99, 102, 241, 0.4); /* subtle indigo border */
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
   }
 
   /* Skill / tech tag */
   .tag {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     font-size: 0.72rem;
     font-weight: 500;
-    color: #777;
-    background: #181818;
-    border: 1px solid #232323;
+    color: #a1a1aa; /* zinc-400 */
+    background: #18181b; /* zinc-900 */
+    border: 1px solid #27272a; /* zinc-800 */
     border-radius: 4px;
-    padding: 0.18rem 0.55rem;
+    padding: 0.2rem 0.6rem;
     letter-spacing: 0.01em;
     white-space: nowrap;
+    transition: all 0.2s ease;
+  }
+  
+  .tag:hover {
+    color: #e4e4e7;
+    border-color: #3f3f46;
   }
 
   /* Accent color */

@@ -37,10 +37,18 @@ const Contact = () => (
             borderRadius: 7, padding: '0.65rem 1.4rem',
             fontSize: '0.875rem', fontWeight: 600,
             marginBottom: '2.5rem',
-            transition: 'background 0.15s',
+            transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
           }}
-          onMouseEnter={e => e.currentTarget.style.background = '#5254cc'}
-          onMouseLeave={e => e.currentTarget.style.background = '#6366f1'}
+          onMouseEnter={e => {
+            e.currentTarget.style.background = '#4f46e5'
+            e.currentTarget.style.transform = 'translateY(-1px)'
+            e.currentTarget.style.boxShadow = '0 8px 20px -6px rgba(99, 102, 241, 0.4)'
+          }}
+          onMouseLeave={e => {
+            e.currentTarget.style.background = '#6366f1'
+            e.currentTarget.style.transform = 'translateY(0)'
+            e.currentTarget.style.boxShadow = 'none'
+          }}
         >
           <Mail size={15} />
           Send an email
