@@ -43,7 +43,7 @@ const Education = () => (
           </div>
 
           <p style={{ fontSize: '0.8rem', color: '#4a4a4a', margin: '0 0 1.25rem' }}>
-            2022 – 2026 &nbsp;·&nbsp; Final Year
+            2023 – 2027
           </p>
 
           <div style={{ borderTop: '1px solid #1a1a1a', paddingTop: '1rem' }}>

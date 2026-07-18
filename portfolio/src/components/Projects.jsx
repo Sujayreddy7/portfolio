@@ -93,23 +93,7 @@ const ProjectCard = ({ project, index }) => {
       }}
       whileHover={{ borderColor: '#2f2f2f' }}
     >
-      {/* Image */}
-      {project.image ? (
-        <div style={{ height: 180, overflow: 'hidden', background: '#0d0d0d' }}>
-          <img
-            src={project.image}
-            alt={`${project.title} screenshot`}
-            loading="lazy"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.75 }}
-          />
-        </div>
-      ) : (
-        <div style={{ height: 180, background: '#111', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <span style={{ fontSize: '0.78rem', color: '#3a3a3a', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
-            Flutter · Mobile
-          </span>
-        </div>
-      )}
+      {/* Image Removed */}
 
       {/* Body */}
       <div style={{ padding: '1.25rem 1.5rem' }}>

@@ -3,25 +3,25 @@ import { motion } from 'framer-motion'
 
 const timeline = [
   {
-    period: '2022',
+    period: '2023',
     title: 'Started B.Tech — Computer Science',
     body: 'Built foundations in Java, OOP, data structures, and algorithms.',
     tags: ['Java', 'C++', 'DSA', 'OOP'],
   },
   {
-    period: '2023 – 2024',
+    period: '2024 – 2025',
     title: 'Full Stack Development',
     body: 'Built the Media Notes Platform and E-Commerce application end-to-end using Python, Django, DRF, and React. Focused on authentication, REST API design, and database modeling.',
     tags: ['Python', 'Django', 'DRF', 'React', 'MySQL', 'JWT'],
   },
   {
-    period: '2024',
+    period: '2025',
     title: 'Flutter & Mobile Development',
     body: 'Expanded into cross-platform mobile development. Built the Coffee Ordering App, learning Dart, stateful widgets, and adaptive UI design.',
     tags: ['Flutter', 'Dart', 'Mobile UI'],
   },
   {
-    period: '2025 – Present',
+    period: '2026 – Present',
     title: 'Interview Prep & Deepening Knowledge',
     body: 'Actively solving LeetCode problems (200+) and studying system design, backend architecture, and distributed systems concepts.',
     tags: ['LeetCode', 'System Design', 'Algorithms'],
