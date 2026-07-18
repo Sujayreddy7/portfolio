@@ -1,33 +1,68 @@
 import React from 'react'
-import ScrollyCanvas from './components/ScrollyCanvas'
-import Overlay from './components/Overlay'
-import Projects from './components/Projects'
 import Navbar from './components/Navbar'
+import Hero from './components/Hero'
+import About from './components/About'
+import Skills from './components/Skills'
+import Projects from './components/Projects'
+import LeetCode from './components/LeetCode'
+import Education from './components/Education'
+import Experience from './components/Experience'
+import Contact from './components/Contact'
+import Footer from './components/Footer'
 
 const App = () => {
-    const containerRef = React.useRef(null)
+  return (
+    <>
+      <Navbar />
+      <main>
+        <Hero />
 
-    return (
-        <main className="bg-background text-white min-h-screen">
-            <Navbar />
-            {/* Fixed Background Canvas */}
-            <ScrollyCanvas scrollContainerRef={containerRef} />
+        {/* Divider */}
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent" aria-hidden="true" />
+        </div>
 
-            {/* Scrollytelling Section */}
-            <div ref={containerRef} className="relative z-10">
-                {/* Overlay sits on top in normal flow */}
-                <Overlay scrollContainerRef={containerRef} />
+        <About />
 
-                {/* SCROLL ANCHORS (Invisible targets for Navbar) */}
-                <div id="about" className="absolute top-[25%] invisible" />
-                <div id="skills" className="absolute top-[50%] invisible" />
-                <div id="contact" className="absolute top-[75%] invisible" />
-            </div>
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent" aria-hidden="true" />
+        </div>
 
-            {/* Projects Section */}
-            <Projects />
-        </main>
-    )
+        <Skills />
+
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent" aria-hidden="true" />
+        </div>
+
+        <Projects />
+
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent" aria-hidden="true" />
+        </div>
+
+        <LeetCode />
+
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent" aria-hidden="true" />
+        </div>
+
+        <Education />
+
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent" aria-hidden="true" />
+        </div>
+
+        <Experience />
+
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="h-px bg-gradient-to-r from-transparent via-slate-800 to-transparent" aria-hidden="true" />
+        </div>
+
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  )
 }
 
 export default App
